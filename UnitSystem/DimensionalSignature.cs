@@ -83,6 +83,23 @@ public readonly struct DimensionalSignature : IEquatable<DimensionalSignature>
     /// </summary>
     public bool AgreesApartFromAngle(DimensionalSignature other) => WithoutAngle() == other.WithoutAngle();
 
+    private const int QuantityLane = 5;
+
+    /// <summary>The exponent of the quantity axis (a count, `ea`).</summary>
+    public int QuantityExponent => Exponent(QuantityLane);
+
+    /// <summary>
+    /// This signature with its SOFT axes folded away: angle, and the quantity axis. Ruled by Steve, 2026-11-20 ("go with the soft axis,
+    /// like angle"): a count of members is a ratio of a set to its member, as a radian is of arc to radius, so dividing a clamp by a
+    /// count of bolts is still a force (lab Designs/PROPOSAL-ea-soft-axis.md).
+    /// </summary>
+    public DimensionalSignature WithoutSoftAxes() =>
+        new(_packed & ~(LaneMask << (AngleLane * LaneBits)) & ~(LaneMask << (QuantityLane * LaneBits)));
+
+    /// <summary>True when the two agree on every axis but the soft ones (angle and quantity): the test wherever two values must be
+    /// the same kind of thing once counts are allowed to fold (Clamp / Bolts declared in N; Bolts - 2).</summary>
+    public bool AgreesApartFromSoftAxes(DimensionalSignature other) => WithoutSoftAxes() == other.WithoutSoftAxes();
+
     /// <summary>a × b → exponents add.</summary>
     public DimensionalSignature Multiply(DimensionalSignature other) => Combine(other, +1);
 

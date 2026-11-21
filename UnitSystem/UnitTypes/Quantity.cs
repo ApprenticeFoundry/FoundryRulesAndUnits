@@ -75,6 +75,38 @@ namespace FoundryRulesAndUnits.Units
 
 		public static double operator /(Quantity left, Quantity right) => left.Value() / right.Value();
 
+		// `ea` is a SOFT axis, like angle (Steve, 2026-11-20; lab Designs/PROPOSAL-ea-soft-axis.md): a count meets a bare number as angle
+		// does (Angle ± double), so `Bolts - 2` is a count, and `Risers == 16`, `Riders <= Rating` compare. Without these the dynamic binder
+		// refused "Operator '-' cannot be applied to operands of type 'Quantity' and 'double'".
+		public static Quantity operator +(Quantity left, double right) { var r = new Quantity(left.UnitGroup); r.Init(left.Value() + right, left.Internal()); return r; }
+		public static Quantity operator +(double left, Quantity right) => right + left;
+		public static Quantity operator -(Quantity left, double right) { var r = new Quantity(left.UnitGroup); r.Init(left.Value() - right, left.Internal()); return r; }
+		public static Quantity operator -(double left, Quantity right) { var r = new Quantity(right.UnitGroup); r.Init(left - right.Value(), right.Internal()); return r; }
+
+		private const double Tolerance = 1e-9;
+		public static bool operator ==(Quantity? left, Quantity? right) =>
+			left is null || right is null ? ReferenceEquals(left, right) : Math.Abs(left.Value() - right.Value()) < Tolerance;
+		public static bool operator !=(Quantity? left, Quantity? right) => !(left == right);
+		public static bool operator ==(Quantity? left, double right) => left is not null && Math.Abs(left.Value() - right) < Tolerance;
+		public static bool operator !=(Quantity? left, double right) => !(left == right);
+		public static bool operator ==(double left, Quantity? right) => right == left;
+		public static bool operator !=(double left, Quantity? right) => !(right == left);
+		public static bool operator <(Quantity left, Quantity right) => left.Value() < right.Value();
+		public static bool operator >(Quantity left, Quantity right) => left.Value() > right.Value();
+		public static bool operator <=(Quantity left, Quantity right) => left.Value() <= right.Value() + Tolerance;
+		public static bool operator >=(Quantity left, Quantity right) => left.Value() >= right.Value() - Tolerance;
+		public static bool operator <(Quantity left, double right) => left.Value() < right;
+		public static bool operator >(Quantity left, double right) => left.Value() > right;
+		public static bool operator <=(Quantity left, double right) => left.Value() <= right + Tolerance;
+		public static bool operator >=(Quantity left, double right) => left.Value() >= right - Tolerance;
+		public static bool operator <(double left, Quantity right) => left < right.Value();
+		public static bool operator >(double left, Quantity right) => left > right.Value();
+		public static bool operator <=(double left, Quantity right) => left <= right.Value() + Tolerance;
+		public static bool operator >=(double left, Quantity right) => left >= right.Value() - Tolerance;
+
+		public override bool Equals(object? obj) => obj is Quantity q ? this == q : obj is double d && this == d;
+		public override int GetHashCode() => Value().GetHashCode();
+
 		// Special operator for creating flow rates - will need proper QuantityFlow UnitGroup
 		public static QuantityFlow operator /(Quantity left, Time right)
 		{
