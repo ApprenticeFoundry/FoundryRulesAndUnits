@@ -109,4 +109,12 @@ public enum UnitFamilyName
     TorsionalStiffness,   // N*m/rad — a torsion spring (torque per angle)
     TorsionalDamping,     // N*m*s/rad — a rotary damper (torque per angular velocity)
     TwistRate,            // rad/m — shaft twist, a helix (angle per length)
+
+    SpecificEnergy,       // m2/s2 — a speed times a speed, which a mass makes an energy (2026-12-26)
+
+    // Water, crowds and sound — added 2026-12-26 (the fountain test: neither designer could write a pump's flow with its unit).
+    VolumeFlow,           // m3/s, L/s, L/min, m3/h, gpm — a pump, a pipe, a fan (volume per time)
+    MassFlow,             // kg/s — the same signature as Damping, so a worked-out one gets its name only where it is declared
+    QuantityPerArea,      // ea/m2 — people, trees or lamps on an area (count per area)
+    SoundLevel,           // dB — a logarithm, so it has no signature and two of them are not added
 }

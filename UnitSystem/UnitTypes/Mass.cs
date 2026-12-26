@@ -101,26 +101,7 @@ namespace FoundryRulesAndUnits.Units
 			return (Momentum)unitSystem.CreateTypedMeasuredValue(UnitFamilyName.Momentum, momentumValue, "kg*m/s");
 		}
 		
-		/// <summary>
-		/// Mass × Energy → Energy (for specific energy calculations)
-		/// Example: 10 kg × 25 J/kg = 250 J (kinetic energy)
-		/// Note: The Energy operand should represent specific energy (J/kg)
-		/// </summary>
-		public static Energy operator *(Mass mass, Energy energy)
-		{
-			// For kinetic energy: mass × specific energy = total energy
-			var energyValue = mass.MksValue() * energy.MksValue(); // kg × (J/kg) = J
-			var unitSystem = UnitSystem.Shared(mass._unitGroup.SystemType);
-			return (Energy)unitSystem.CreateTypedMeasuredValue(UnitFamilyName.Energy, energyValue, "J");
-		}
-		
-		/// <summary>
-		/// Energy × Mass → Energy (commutative version)
-		/// </summary>
-		public static Energy operator *(Energy energy, Mass mass)
-		{
-			return mass * energy; // Delegate to Mass × Energy
-		}
+		// Mass × speed² → Energy is on SpecificEnergy.
 	}
 
 

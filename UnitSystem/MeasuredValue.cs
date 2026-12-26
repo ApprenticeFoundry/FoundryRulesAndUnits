@@ -280,6 +280,9 @@ public class MeasuredValue : IMeasuredValue
 		return $"Display: {As(U):G} {U} | Base: {V:G} {I} | Family: {GetUnitFamily()} | V/I/U: {V:G}/'{I}'/'{U}'";
 	}
 
+	/// <summary>Why two values of this family cannot be added, or null when they can. Whoever adds them asks first.</summary>
+	public virtual string? WhyNotAdded => null;
+
 	public void SetInternal(string units)
 	{
 		I = units;

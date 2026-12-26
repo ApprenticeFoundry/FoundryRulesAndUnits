@@ -90,16 +90,14 @@ namespace FoundryRulesAndUnits.Units
 		}
 		
 		/// <summary>
-		/// Speed × Speed → Energy (Speed² for kinetic energy calculations)
-		/// Example: (5 m/s) × (5 m/s) = 25 m²/s² (specific energy)
-		/// This is used in kinetic energy: KE = ½ × Mass × Speed²
+		/// Speed × Speed → SpecificEnergy
+		/// Example: (5 m/s) × (5 m/s) = 25 m²/s², which a mass makes joules: KE = ½ × Mass × Speed²
 		/// </summary>
-		public static Energy operator *(Speed left, Speed right)
+		public static SpecificEnergy operator *(Speed left, Speed right)
 		{
 			var speedSquaredValue = left.MksValue() * right.MksValue(); // (m/s) × (m/s) = m²/s²
-			// m²/s² has the same units as J/kg (specific energy)
 			var unitSystem = UnitSystem.Shared(left._unitGroup.SystemType);
-			return (Energy)unitSystem.CreateTypedMeasuredValue(UnitFamilyName.Energy, speedSquaredValue, "J");
+			return (SpecificEnergy)unitSystem.CreateTypedMeasuredValue(UnitFamilyName.SpecificEnergy, speedSquaredValue, "m2/s2");
 		}
 		
 		/// <summary>

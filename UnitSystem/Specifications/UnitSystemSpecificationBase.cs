@@ -164,6 +164,9 @@ namespace FoundryRulesAndUnits.Units.Specifications
                             // Function-only since 2026-08-30: a bare `hr` is Duration (coherent,
                             // seconds-based); a work-week model asks for WorkTime explicitly.
                             UnitFamilyName.WorkTime => (false, (UnitFamilyName?)null),
+                            // Made only by Speed × Speed: were it open to the parser, every m²/s² would become one, and
+                            // mass × (acceleration × length), which can be a torque, would come out an energy.
+                            UnitFamilyName.SpecificEnergy => (false, (UnitFamilyName?)null),
                             _ => (true, (UnitFamilyName?)null)                          // Most families are parser-accessible
                         };
 

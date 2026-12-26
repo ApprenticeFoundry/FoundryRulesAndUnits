@@ -21,14 +21,16 @@ namespace FoundryRulesAndUnits.Units
 
 		// Static factory methods removed - use UnitSystem instead
 
-		// Arithmetic operators
-		public static Temperature operator +(Temperature left, Temperature right) 
-		{
-			var result = new Temperature(left.UnitGroup);
-			result.Init(left.Value() + right.Value(), left.Internal());
-			return result;
-		}
-		
+		// Arithmetic operators. There is no `+`: see WhyNotAdded.
+
+		/// <summary>
+		/// Each temperature is measured from absolute zero, so a sum counts that zero point twice: 45 degC + 5 degC would be 596.3 K. A rise in
+		/// temperature is another kind of quantity, and it has no family of its own yet (Steve, 2026-12-25: an error for now).
+		/// </summary>
+		public override string? WhyNotAdded =>
+			"two temperatures can't be added: each is measured from absolute zero and the sum would count that zero twice, so 45 degC + 5 degC would come to 323 degC. " +
+			"A rise in temperature has no unit of its own yet. Subtracting works, and gives the difference in kelvin.";
+
 		public static Temperature operator -(Temperature left, Temperature right)
 		{
 			// A difference of temperatures is a DELTA, well-defined only on the absolute scale.

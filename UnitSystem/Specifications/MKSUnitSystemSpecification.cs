@@ -310,21 +310,22 @@ public class MKSUnitSystemSpecification : UnitSystemSpecificationBase
         UnitDefinition.LinearUnit("ea/kW", "each per kilowatt", UnitFamilyName.QuantityPerPower, 0.001),               // 1 ea/kW = 0.001 ea/W
         UnitDefinition.LinearUnit("ea/MW", "each per megawatt", UnitFamilyName.QuantityPerPower, 0.000001),            // 1 ea/MW = 1e-6 ea/W
         UnitDefinition.LinearUnit("usd", "US Dollars (LLM alias)", UnitFamilyName.Currency, 1.0), // lowercase LLM alias
-        UnitDefinition.LinearUnit("eur", "Euros (LLM alias)",       UnitFamilyName.Currency, 0.92),
-        UnitDefinition.LinearUnit("gbp", "British Pounds (LLM alias)", UnitFamilyName.Currency, 0.79),
-        UnitDefinition.LinearUnit("EUR", "Euros", UnitFamilyName.Currency, 0.92, "€"),           // 1 EUR = 0.92 USD
-        UnitDefinition.LinearUnit("GBP", "British Pounds", UnitFamilyName.Currency, 0.79, "£"),  // 1 GBP = 0.79 USD
-        UnitDefinition.LinearUnit("JPY", "Japanese Yen", UnitFamilyName.Currency, 145.0, "¥"),   // 1 JPY = 145 USD
-        UnitDefinition.LinearUnit("CNY", "Chinese Yuan", UnitFamilyName.Currency, 7.2, "¥"),     // 1 CNY = 7.2 USD
-        UnitDefinition.LinearUnit("CAD", "Canadian Dollars", UnitFamilyName.Currency, 1.36, "C$"), // 1 CAD = 1.36 USD
-        UnitDefinition.LinearUnit("AUD", "Australian Dollars", UnitFamilyName.Currency, 1.55, "A$"), // 1 AUD = 1.55 USD
-        UnitDefinition.LinearUnit("CHF", "Swiss Francs", UnitFamilyName.Currency, 0.88, "₣"),    // 1 CHF = 0.88 USD
-        UnitDefinition.LinearUnit("INR", "Indian Rupees", UnitFamilyName.Currency, 83.0, "₹"),   // 1 INR = 83 USD
-        UnitDefinition.LinearUnit("MXN", "Mexican Pesos", UnitFamilyName.Currency, 17.0, "$"),   // 1 MXN = 17 USD
-        UnitDefinition.LinearUnit("BRL", "Brazilian Reais", UnitFamilyName.Currency, 5.0, "R$"),  // 1 BRL = 5 USD
-        UnitDefinition.LinearUnit("KRW", "South Korean Won", UnitFamilyName.Currency, 1320.0, "₩"), // 1 KRW = 1320 USD
-        UnitDefinition.LinearUnit("SGD", "Singapore Dollars", UnitFamilyName.Currency, 1.34, "S$"), // 1 SGD = 1.34 USD
-        UnitDefinition.LinearUnit("HKD", "Hong Kong Dollars", UnitFamilyName.Currency, 7.8, "HK$"), // 1 HKD = 7.8 USD
+        // A rate is quoted as how many make one dollar (0.92 EUR, 145 JPY), so one of them is 1 over that in dollars.
+        UnitDefinition.LinearUnit("eur", "Euros (LLM alias)",       UnitFamilyName.Currency, 1 / 0.92),
+        UnitDefinition.LinearUnit("gbp", "British Pounds (LLM alias)", UnitFamilyName.Currency, 1 / 0.79),
+        UnitDefinition.LinearUnit("EUR", "Euros", UnitFamilyName.Currency, 1 / 0.92, "€"),
+        UnitDefinition.LinearUnit("GBP", "British Pounds", UnitFamilyName.Currency, 1 / 0.79, "£"),
+        UnitDefinition.LinearUnit("JPY", "Japanese Yen", UnitFamilyName.Currency, 1 / 145.0, "¥"),
+        UnitDefinition.LinearUnit("CNY", "Chinese Yuan", UnitFamilyName.Currency, 1 / 7.2, "¥"),
+        UnitDefinition.LinearUnit("CAD", "Canadian Dollars", UnitFamilyName.Currency, 1 / 1.36, "C$"),
+        UnitDefinition.LinearUnit("AUD", "Australian Dollars", UnitFamilyName.Currency, 1 / 1.55, "A$"),
+        UnitDefinition.LinearUnit("CHF", "Swiss Francs", UnitFamilyName.Currency, 1 / 0.88, "₣"),
+        UnitDefinition.LinearUnit("INR", "Indian Rupees", UnitFamilyName.Currency, 1 / 83.0, "₹"),
+        UnitDefinition.LinearUnit("MXN", "Mexican Pesos", UnitFamilyName.Currency, 1 / 17.0, "$"),
+        UnitDefinition.LinearUnit("BRL", "Brazilian Reais", UnitFamilyName.Currency, 1 / 5.0, "R$"),
+        UnitDefinition.LinearUnit("KRW", "South Korean Won", UnitFamilyName.Currency, 1 / 1320.0, "₩"),
+        UnitDefinition.LinearUnit("SGD", "Singapore Dollars", UnitFamilyName.Currency, 1 / 1.34, "S$"),
+        UnitDefinition.LinearUnit("HKD", "Hong Kong Dollars", UnitFamilyName.Currency, 1 / 7.8, "HK$"),
         UnitDefinition.LinearUnit("cent", "cents", UnitFamilyName.Currency, 0.01, "¢"),          // 1 cent = 0.01 USD
 
         // Power units (watts as base) - using enhanced approach with UnitFamilyName enum!
@@ -382,6 +383,54 @@ public class MKSUnitSystemSpecification : UnitSystemSpecificationBase
         UnitDefinition.LinearUnit("rpm", "revolutions per minute", UnitFamilyName.Frequency, 1.0 / 60.0), // 1 rpm = 1/60 Hz
         UnitDefinition.LinearUnit("rps", "revolutions per second", UnitFamilyName.Frequency, 1.0),  // 1 rps = 1 Hz
 
+        UnitDefinition.BaseUnit("m2/s2", "square meters per second squared", UnitFamilyName.SpecificEnergy, "m²/s²"),
+
+        // Rain and slow travel
+        UnitDefinition.LinearUnit("mm/h", "millimeters per hour", UnitFamilyName.Speed, 0.001 / 3600.0),
+        UnitDefinition.LinearUnit("mm/hr", "millimeters per hour", UnitFamilyName.Speed, 0.001 / 3600.0),
+        UnitDefinition.LinearUnit("mm/s", "millimeters per second", UnitFamilyName.Speed, 0.001),
+        UnitDefinition.LinearUnit("cm/s", "centimeters per second", UnitFamilyName.Speed, 0.01),
+        UnitDefinition.LinearUnit("m/min", "meters per minute", UnitFamilyName.Speed, 1.0 / 60.0),
+
+        // Volume flow
+        UnitDefinition.BaseUnit("m3/s", "cubic meters per second", UnitFamilyName.VolumeFlow, "m³/s"),
+        UnitDefinition.LinearUnit("m3/min", "cubic meters per minute", UnitFamilyName.VolumeFlow, 1.0 / 60.0, "m³/min"),
+        UnitDefinition.LinearUnit("m3/h", "cubic meters per hour", UnitFamilyName.VolumeFlow, 1.0 / 3600.0, "m³/h"),
+        UnitDefinition.LinearUnit("m3/hr", "cubic meters per hour", UnitFamilyName.VolumeFlow, 1.0 / 3600.0, "m³/hr"),
+        UnitDefinition.LinearUnit("m3/day", "cubic meters per day", UnitFamilyName.VolumeFlow, 1.0 / 86400.0, "m³/day"),
+        UnitDefinition.LinearUnit("L/s", "liters per second", UnitFamilyName.VolumeFlow, 0.001),
+        UnitDefinition.LinearUnit("L/min", "liters per minute", UnitFamilyName.VolumeFlow, 0.001 / 60.0),
+        UnitDefinition.LinearUnit("L/h", "liters per hour", UnitFamilyName.VolumeFlow, 0.001 / 3600.0),
+        UnitDefinition.LinearUnit("L/hr", "liters per hour", UnitFamilyName.VolumeFlow, 0.001 / 3600.0),
+        UnitDefinition.LinearUnit("L/day", "liters per day", UnitFamilyName.VolumeFlow, 0.001 / 86400.0),
+        UnitDefinition.LinearUnit("gpm", "US gallons per minute", UnitFamilyName.VolumeFlow, 0.003785411784 / 60.0),
+        UnitDefinition.LinearUnit("ft3/min", "cubic feet per minute", UnitFamilyName.VolumeFlow, 0.028316846592 / 60.0, "ft³/min"),
+        UnitDefinition.LinearUnit("cfm", "cubic feet per minute", UnitFamilyName.VolumeFlow, 0.028316846592 / 60.0),
+
+        // Mass flow
+        UnitDefinition.BaseUnit("kg/s", "kilograms per second", UnitFamilyName.MassFlow),
+        UnitDefinition.LinearUnit("kg/min", "kilograms per minute", UnitFamilyName.MassFlow, 1.0 / 60.0),
+        UnitDefinition.LinearUnit("kg/h", "kilograms per hour", UnitFamilyName.MassFlow, 1.0 / 3600.0),
+        UnitDefinition.LinearUnit("kg/hr", "kilograms per hour", UnitFamilyName.MassFlow, 1.0 / 3600.0),
+        UnitDefinition.LinearUnit("g/s", "grams per second", UnitFamilyName.MassFlow, 0.001),
+
+        // A count on an area
+        UnitDefinition.BaseUnit("ea/m2", "each per square meter", UnitFamilyName.QuantityPerArea, "ea/m²"),
+        UnitDefinition.LinearUnit("1/m2", "per square meter", UnitFamilyName.QuantityPerArea, 1.0, "1/m²"),
+        UnitDefinition.LinearUnit("ea/ft2", "each per square foot", UnitFamilyName.QuantityPerArea, 1.0 / 0.09290304, "ea/ft²"),
+
+        // Light
+        UnitDefinition.BaseUnit("cd", "candela", UnitFamilyName.LuminousIntensity),
+        UnitDefinition.LinearUnit("kcd", "kilocandela", UnitFamilyName.LuminousIntensity, 1000.0),
+        UnitDefinition.BaseUnit("lm", "lumens", UnitFamilyName.LuminousFlux),
+        UnitDefinition.LinearUnit("klm", "kilolumens", UnitFamilyName.LuminousFlux, 1000.0),
+        UnitDefinition.BaseUnit("lx", "lux", UnitFamilyName.Illuminance),
+        UnitDefinition.LinearUnit("klx", "kilolux", UnitFamilyName.Illuminance, 1000.0),
+        UnitDefinition.LinearUnit("fc", "foot-candles", UnitFamilyName.Illuminance, 10.763910416709722),
+
+        // Sound
+        UnitDefinition.BaseUnit("dB", "decibels", UnitFamilyName.SoundLevel),
+
         // Momentum units (kg⋅m/s as base) - using enhanced approach with UnitFamilyName enum!
         UnitDefinition.BaseUnit("kg⋅m/s", "kilogram-meters per second", UnitFamilyName.Momentum),
         UnitDefinition.LinearUnit("kg*m/s", "kilogram-meters per second", UnitFamilyName.Momentum, 1.0), // ASCII alternative
@@ -398,10 +447,10 @@ public class MKSUnitSystemSpecification : UnitSystemSpecificationBase
         UnitDefinition.LinearUnit("USD/dozen", "US Dollars per dozen", UnitFamilyName.CostPerQuantity, 1.0/12.0), // 1 USD/dozen = USD/unit ÷ 12
         UnitDefinition.LinearUnit("USD/hundred", "US Dollars per hundred", UnitFamilyName.CostPerQuantity, 0.01), // 1 USD/hundred = USD/unit ÷ 100
         UnitDefinition.LinearUnit("USD/thousand", "US Dollars per thousand", UnitFamilyName.CostPerQuantity, 0.001), // 1 USD/thousand = USD/unit ÷ 1000
-        UnitDefinition.LinearUnit("EUR/unit", "Euros per unit", UnitFamilyName.CostPerQuantity, 0.92),        // 1 EUR/unit = 0.92 USD/unit
-        UnitDefinition.LinearUnit("GBP/unit", "British Pounds per unit", UnitFamilyName.CostPerQuantity, 0.79), // 1 GBP/unit = 0.79 USD/unit
-        UnitDefinition.LinearUnit("JPY/unit", "Japanese Yen per unit", UnitFamilyName.CostPerQuantity, 145.0), // 1 JPY/unit = 145 USD/unit
-        UnitDefinition.LinearUnit("CAD/unit", "Canadian Dollars per unit", UnitFamilyName.CostPerQuantity, 1.36), // 1 CAD/unit = 1.36 USD/unit
+        UnitDefinition.LinearUnit("EUR/unit", "Euros per unit", UnitFamilyName.CostPerQuantity, 1 / 0.92),    // the rates of Currency
+        UnitDefinition.LinearUnit("GBP/unit", "British Pounds per unit", UnitFamilyName.CostPerQuantity, 1 / 0.79),
+        UnitDefinition.LinearUnit("JPY/unit", "Japanese Yen per unit", UnitFamilyName.CostPerQuantity, 1 / 145.0),
+        UnitDefinition.LinearUnit("CAD/unit", "Canadian Dollars per unit", UnitFamilyName.CostPerQuantity, 1 / 1.36),
         UnitDefinition.LinearUnit("cent/unit", "cents per unit", UnitFamilyName.CostPerQuantity, 0.01),        // 1 cent/unit = 0.01 USD/unit
 
         // Cost per time units (USD/hr as base) - System-independent labor/service rates
@@ -413,10 +462,10 @@ public class MKSUnitSystemSpecification : UnitSystemSpecificationBase
         UnitDefinition.LinearUnit("USD/wk", "US Dollars per week", UnitFamilyName.CostPerTime, 1.0/168.0),   // 1 USD/wk = USD/hr ÷ 168
         UnitDefinition.LinearUnit("USD/mo", "US Dollars per month", UnitFamilyName.CostPerTime, 1.0/730.0),  // 1 USD/mo ≈ USD/hr ÷ 730 (30.4 days avg)
         UnitDefinition.LinearUnit("USD/yr", "US Dollars per year", UnitFamilyName.CostPerTime, 1.0/8760.0),  // 1 USD/yr = USD/hr ÷ 8760
-        UnitDefinition.LinearUnit("EUR/hr", "Euros per hour", UnitFamilyName.CostPerTime, 0.92),            // 1 EUR/hr = 0.92 USD/hr
-        UnitDefinition.LinearUnit("GBP/hr", "British Pounds per hour", UnitFamilyName.CostPerTime, 0.79),   // 1 GBP/hr = 0.79 USD/hr
-        UnitDefinition.LinearUnit("JPY/hr", "Japanese Yen per hour", UnitFamilyName.CostPerTime, 145.0),    // 1 JPY/hr = 145 USD/hr
-        UnitDefinition.LinearUnit("CAD/hr", "Canadian Dollars per hour", UnitFamilyName.CostPerTime, 1.36), // 1 CAD/hr = 1.36 USD/hr
+        UnitDefinition.LinearUnit("EUR/hr", "Euros per hour", UnitFamilyName.CostPerTime, 1 / 0.92),        // the rates of Currency
+        UnitDefinition.LinearUnit("GBP/hr", "British Pounds per hour", UnitFamilyName.CostPerTime, 1 / 0.79),
+        UnitDefinition.LinearUnit("JPY/hr", "Japanese Yen per hour", UnitFamilyName.CostPerTime, 1 / 145.0),
+        UnitDefinition.LinearUnit("CAD/hr", "Canadian Dollars per hour", UnitFamilyName.CostPerTime, 1 / 1.36),
         UnitDefinition.LinearUnit("cent/hr", "cents per hour", UnitFamilyName.CostPerTime, 0.01),           // 1 cent/hr = 0.01 USD/hr
 
         // CostPerMass units (USD/kg as base) - USD only, convert currency at runtime
@@ -426,10 +475,10 @@ public class MKSUnitSystemSpecification : UnitSystemSpecificationBase
         UnitDefinition.LinearUnit("USD/oz", "US Dollars per ounce", UnitFamilyName.CostPerMass, 35.274),      // 1 USD/oz = 35.274 USD/kg (1 kg = 35.274 oz)
         UnitDefinition.LinearUnit("USD/ton", "US Dollars per ton", UnitFamilyName.CostPerMass, 907.185),      // 1 USD/ton = 907.185 USD/kg (1 short ton = 907.185 kg)
         UnitDefinition.LinearUnit("USD/tonne", "US Dollars per tonne", UnitFamilyName.CostPerMass, 1000.0),   // 1 USD/tonne = 1000 USD/kg
-        // EUR/kg — the same 0.92 EUR→USD factor the Currency and CostPerTime families already carry
+        // EUR/kg — the same rate the Currency and CostPerTime families already carry
         // (EUR/hr). Added 2026-08-30 for FoundryFrameworkLab's unit-honest HydraulicCylinderConfigurator
         // (material rates in EUR/kg); see Drafts/DESIGN-datatable-and-carrier-functions.md Q6.
-        UnitDefinition.LinearUnit("EUR/kg", "Euros per kilogram", UnitFamilyName.CostPerMass, 0.92),         // 1 EUR/kg = 0.92 USD/kg
+        UnitDefinition.LinearUnit("EUR/kg", "Euros per kilogram", UnitFamilyName.CostPerMass, 1 / 0.92),
 
         // CostPerLength units (USD/m as base) - USD only, convert currency at runtime
         UnitDefinition.BaseUnit("USD/m", "US Dollars per meter", UnitFamilyName.CostPerLength),

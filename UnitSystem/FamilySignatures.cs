@@ -18,6 +18,7 @@ namespace FoundryRulesAndUnits.Units;
 ///   - Temperature       — affine conversions do not compose linearly (Kelvin-only entry
 ///                         is open question §12.2)
 ///   - Radioactivity     — Bq vs Hz is a purely semantic distinction; nominal-only
+///   - SoundLevel        — a logarithm: decibels do not add or multiply as quantities do
 ///   - AmountOfSubstance, Illuminance, LuminousFlux, LuminousIntensity — would need mole /
 ///                         candela axes the 8-lane design does not carry
 /// </summary>
@@ -52,6 +53,10 @@ public static class FamilySignatures
         [UnitFamilyName.TorsionalStiffness]  = DimensionalSignature.Of(length: 2, mass: 1, time: -2, angle: -1), // torque per angle
         [UnitFamilyName.TorsionalDamping]    = DimensionalSignature.Of(length: 2, mass: 1, time: -1, angle: -1), // torque per angular velocity
         [UnitFamilyName.TwistRate]           = DimensionalSignature.Of(length: -1, angle: 1),                    // angle per length
+        [UnitFamilyName.SpecificEnergy] = DimensionalSignature.Of(length: 2, time: -2),         // m²/s² — speed × speed; the same as the doses
+        [UnitFamilyName.VolumeFlow]     = DimensionalSignature.Of(length: 3, time: -1),
+        [UnitFamilyName.MassFlow]       = DimensionalSignature.Of(mass: 1, time: -1),           // == Damping: AMBIGUOUS on purpose
+        [UnitFamilyName.QuantityPerArea] = DimensionalSignature.Of(length: -2, quantity: 1),
         [UnitFamilyName.Density]      = DimensionalSignature.Of(length: -3, mass: 1),           // kg/m³ — 2026-08-30
         [UnitFamilyName.Irradiance]   = DimensionalSignature.Of(mass: 1, time: -3),             // W/m² — 2026-10-20 (area × irradiance = power)
         [UnitFamilyName.InverseTemperature] = DimensionalSignature.Of(temperature: -1),         // 1/K — 2026-10-21 (coefficient × temperature difference)
