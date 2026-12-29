@@ -59,29 +59,30 @@ namespace FoundryRulesAndUnits.Units
 		public override bool Equals(object? obj) => obj is Angle other && this == other;
 		public override int GetHashCode() => Value().GetHashCode();
 
-		public static Angle operator +(Angle left, Angle right)
+		// What is worked out from an angle keeps the unit it was written in. Without that, half of `104 deg` was an angle in radians, and
+		// `270 - Bond / 2` read the 270 as radians instead of refusing it (Decisions/0094 in the Lab, 2026-12-28).
+		private Angle Keep(double radians, string units)
 		{
-			var result = new Angle(left._unitGroup);
-			result.Init(left.Value() + right.Value(), left.Internal());
-			return result;
-		}
-		
-		public static Angle operator -(Angle left, Angle right)
-		{
-			var result = new Angle(left._unitGroup);
-			result.Init(left.Value() - right.Value(), left.Internal());
+			var result = new Angle(_unitGroup);
+			result.Init(radians, Internal());
+			result.U = units;
 			return result;
 		}
 
+		// Two angles written in different units have no unit in common to keep, so they give radians.
+		private string UnitsWith(Angle other) => Units() == other.Units() ? Units() : Internal();
+
+		public static Angle operator +(Angle left, Angle right) => left.Keep(left.Value() + right.Value(), left.UnitsWith(right));
+		public static Angle operator -(Angle left, Angle right) => left.Keep(left.Value() - right.Value(), left.UnitsWith(right));
+
 		// A bare number meeting an angle is radians, because pi and tau are bare: atan2(y, x) + pi. An angle shown in any
 		// other unit refuses, because `30 deg + 1` could mean a degree or a radian and the writer must say (spec §3.6).
+		// Nought is nought in both, as it is in a comparison.
 		private Angle PlusRadians(double radians)
 		{
-			if (Units() != "rad")
+			if (Units() != "rad" && radians != 0)
 				throw new InvalidOperationException($"a bare number cannot meet an angle in {Units()}: say which, as 1 {Units()} or 1 rad");
-			var result = new Angle(_unitGroup);
-			result.Init(Value() + radians, Internal());
-			return result;
+			return Keep(Value() + radians, Units());
 		}
 
 		public static Angle operator +(Angle left, double right) => left.PlusRadians(right);
@@ -90,19 +91,8 @@ namespace FoundryRulesAndUnits.Units
 		public static Angle operator -(double left, Angle right) => (-1.0 * right).PlusRadians(left);
 
 		// Scalar multiplication operators - both directions needed
-		public static Angle operator *(double left, Angle right)
-		{
-			var result = new Angle(right._unitGroup);
-			result.Init(left * right.Value(), right.Internal());
-			return result;
-		}
-
-		public static Angle operator *(Angle left, double right)
-		{
-			var result = new Angle(left._unitGroup);
-			result.Init(left.Value() * right, left.Internal());
-			return result;
-		}
+		public static Angle operator *(double left, Angle right) => right.Keep(left * right.Value(), right.Units());
+		public static Angle operator *(Angle left, double right) => left.Keep(left.Value() * right, left.Units());
 
 	}
 
