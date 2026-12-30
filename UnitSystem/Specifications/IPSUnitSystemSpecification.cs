@@ -126,6 +126,8 @@ namespace FoundryRulesAndUnits.Units.Specifications
             UnitDefinition.BaseUnit("N/m", "newtons per meter", UnitFamilyName.Stiffness),
             UnitDefinition.LinearUnit("kN/m", "kilonewtons per meter", UnitFamilyName.Stiffness, 1000.0),  // 1 kN/m = 1000 N/m
             UnitDefinition.LinearUnit("N/mm", "newtons per millimeter", UnitFamilyName.Stiffness, 1000.0), // 1 N/mm = 1000 N/m
+            UnitDefinition.LinearUnit("lbf/ft", "pounds-force per foot", UnitFamilyName.Stiffness, 4.44822 / 0.3048), // 1 lbf/ft = 14.5939 N/m
+            UnitDefinition.LinearUnit("plf", "pounds per linear foot", UnitFamilyName.Stiffness, 4.44822 / 0.3048), // the same, as American building codes write it
 
             // Apparent power (volt-amperes as base) — nominal-only: kVA is not kW (see UnitFamilyName.ApparentPower).
             UnitDefinition.BaseUnit("VA", "volt-amperes", UnitFamilyName.ApparentPower),
@@ -258,7 +260,11 @@ namespace FoundryRulesAndUnits.Units.Specifications
             UnitDefinition.LinearUnit("GBP/hr", "British Pounds per hour", UnitFamilyName.CostPerTime, 1 / 0.79),
             UnitDefinition.LinearUnit("JPY/hr", "Japanese Yen per hour", UnitFamilyName.CostPerTime, 1 / 145.0),
             UnitDefinition.LinearUnit("CAD/hr", "Canadian Dollars per hour", UnitFamilyName.CostPerTime, 1 / 1.36),
-            UnitDefinition.LinearUnit("cent/hr", "cents per hour", UnitFamilyName.CostPerTime, 0.01)           // 1 cent/hr = 0.01 USD/hr
+            UnitDefinition.LinearUnit("cent/hr", "cents per hour", UnitFamilyName.CostPerTime, 0.01),          // 1 cent/hr = 0.01 USD/hr
+
+            // What a mass costs: the ton of this system is 2000 lb
+            UnitDefinition.BaseUnit("USD/lb", "US Dollars per pound", UnitFamilyName.CostPerMass),
+            UnitDefinition.LinearUnit("USD/ton", "US Dollars per ton", UnitFamilyName.CostPerMass, 1.0/2000.0)
         };
     }
 }

@@ -168,6 +168,8 @@ namespace FoundryRulesAndUnits.Units.Specifications
             UnitDefinition.BaseUnit("N/m", "newtons per meter", UnitFamilyName.Stiffness),
             UnitDefinition.LinearUnit("kN/m", "kilonewtons per meter", UnitFamilyName.Stiffness, 1000.0),  // 1 kN/m = 1000 N/m
             UnitDefinition.LinearUnit("N/mm", "newtons per millimeter", UnitFamilyName.Stiffness, 1000.0), // 1 N/mm = 1000 N/m
+            UnitDefinition.LinearUnit("lbf/ft", "pounds-force per foot", UnitFamilyName.Stiffness, 4.448222 / 0.3048), // 1 lbf/ft = 14.5939 N/m
+            UnitDefinition.LinearUnit("plf", "pounds per linear foot", UnitFamilyName.Stiffness, 4.448222 / 0.3048), // the same, as American building codes write it
 
             // Apparent power (volt-amperes as base) — nominal-only: kVA is not kW (see UnitFamilyName.ApparentPower).
             UnitDefinition.BaseUnit("VA", "volt-amperes", UnitFamilyName.ApparentPower),
@@ -199,6 +201,7 @@ namespace FoundryRulesAndUnits.Units.Specifications
             UnitDefinition.LinearUnit("atm", "atmospheres", UnitFamilyName.Pressure, 101325.0), // 1 atm = 101,325 Pa
             UnitDefinition.LinearUnit("torr", "torr", UnitFamilyName.Pressure, 133.322),        // 1 torr = 133.322 Pa
             UnitDefinition.LinearUnit("psi", "pounds per square inch", UnitFamilyName.Pressure, 6894.76), // 1 psi = 6894.76 Pa
+            UnitDefinition.LinearUnit("psf", "pounds per square foot", UnitFamilyName.Pressure, 6894.76 / 144.0), // 1 psf = 47.8803 Pa
 
             // Energy units (joules as base) - using enhanced approach with UnitFamilyName enum!
             UnitDefinition.BaseUnit("J", "joules", UnitFamilyName.Energy),
